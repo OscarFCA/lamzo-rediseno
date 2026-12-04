@@ -9,7 +9,10 @@ AddDefaultCharset utf-8
 RewriteEngine On
 # Dirección canónica: www.lamzo.mx
 RewriteCond %{HTTP_HOST} ^lamzo\.mx$ [NC]
-RewriteRule ^ %{REQUEST_SCHEME}://www.lamzo.mx%{REQUEST_URI} [R=301,L]
+RewriteRule ^ https://www.lamzo.mx%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://www.lamzo.mx%{REQUEST_URI} [R=301,L]
 
 # Direcciones viejas de Squarespace
 RewriteRule ^inicio/?$ / [R=301,L]
