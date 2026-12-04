@@ -8,7 +8,6 @@
 <body>
 <x-dc>
 <helmet>
-<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -68,7 +67,7 @@ a:hover{color:#6E665E;}
     <div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:28px;">
       <p style="margin:0;font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:#D9D3CC;">Asesoría personalizada</p>
       <h2 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1.15;letter-spacing:0.1em;text-transform:uppercase;">Su próximo <span style="font-style:italic;text-transform:none;letter-spacing:0.02em;">proyecto</span></h2>
-      <a href="contacto.html" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#111111;background:#FFFFFF;padding:16px 36px;" style-hover="background:#E2DEDA;color:#111111;">Agendar asesoría</a>
+      <a href="contacto" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#111111;background:#FFFFFF;padding:16px 36px;" style-hover="background:#E2DEDA;color:#111111;">Agendar asesoría</a>
     </div>
   </section>
 </main>
@@ -88,7 +87,7 @@ class Component extends DCLogic {
         name: p.name, cat: p.cat, slotId: 'cover-' + p.slug, cover: p.thumb || p.cover || undefined, alt: p.name + ' — ' + (p.tipo || p.cat) + ', Lamzo Design Studio',
         ph: 'Portada · ' + p.name,
         meta: [p.tipo, p.ubicacion, p.superficie].filter(Boolean).join(' · ') || 'Interiorismo',
-        href: 'proyecto.html?p=' + p.slug
+        href: 'proyecto?p=' + p.slug
       }))
     };
   }

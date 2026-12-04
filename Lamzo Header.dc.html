@@ -49,7 +49,7 @@ class Component extends DCLogic {
   componentWillUnmount() { window.removeEventListener('resize', this.onR); }
   renderVals() {
     const a = this.props.active ?? '';
-    const L = [['proyectos','Proyectos','proyectos.html'],['servicios','Servicios','servicios.html'],['nosotros','Nosotros','nosotros.html'],['contacto','Contacto','contacto.html']];
+    const L = [['proyectos','Proyectos','proyectos'],['servicios','Servicios','servicios'],['nosotros','Nosotros','nosotros'],['contacto','Contacto','contacto']];
     const links = L.map(([k, label, href]) => ({ label, href, current: k === a ? 'page' : undefined, color: k === a ? '#878787' : '#111111' }));
     const wide = this.state.w >= 760;
     return {

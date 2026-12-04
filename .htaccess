@@ -1,0 +1,72 @@
+# Generado por build.py. No editar en el servidor.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddType text/markdown .md
+AddType text/plain .txt
+AddDefaultCharset utf-8
+
+RewriteEngine On
+# Dirección canónica: www.lamzo.mx
+RewriteCond %{HTTP_HOST} ^lamzo\.mx$ [NC]
+RewriteRule ^ %{REQUEST_SCHEME}://www.lamzo.mx%{REQUEST_URI} [R=301,L]
+
+# Direcciones viejas de Squarespace
+RewriteRule ^inicio/?$ / [R=301,L]
+RewriteRule ^home\-lm/?$ / [R=301,L]
+RewriteRule ^new\-cover\-page/?$ / [R=301,L]
+RewriteRule ^new\-page\-2/?$ / [R=301,L]
+RewriteRule ^proyectos\-menu/?$ /proyectos [R=301,L]
+RewriteRule ^interiorismolamzo/?$ /servicios [R=301,L]
+RewriteRule ^reconocimientos/?$ /nosotros [R=301,L]
+RewriteRule ^obra\-del\-ao\-categora\-interiorismo\-residencial/?$ /nosotros [R=301,L]
+RewriteRule ^ix\-biennal\-iberoamericana\-cidi/?$ /nosotros [R=301,L]
+RewriteRule ^arquimedes2/?$ /arquimedes [R=301,L]
+RewriteRule ^sinsentido2/?$ /sinsentido [R=301,L]
+RewriteRule ^elevia\-2/?$ /elevia [R=301,L]
+RewriteRule ^meseta\-3/?$ /meseta [R=301,L]
+RewriteRule ^mimbres\-3/?$ /mimbres [R=301,L]
+RewriteRule ^naranjos\-3/?$ /naranjos [R=301,L]
+RewriteRule ^xcaret\-3/?$ /xcaret [R=301,L]
+RewriteRule ^aguila\-real\-3/?$ /aguila-real [R=301,L]
+RewriteRule ^rocio\-3/?$ /rocio [R=301,L]
+RewriteRule ^villacinco\-2/?$ /villaacapulco [R=301,L]
+RewriteRule ^paseo130\-3/?$ /paseo-130 [R=301,L]
+RewriteRule ^paseo\-130\-3/?$ /paseo-130 [R=301,L]
+RewriteRule ^pedregal\-3/?$ /paseos-del-pedregal [R=301,L]
+RewriteRule ^paseo\-76\-3/?$ /paseo [R=301,L]
+RewriteRule ^altezza\-3/?$ /altezza [R=301,L]
+RewriteRule ^villasol\-3/?$ /vila-sol [R=301,L]
+RewriteRule ^palma\-de\-rio\-3/?$ /palma-de-rio [R=301,L]
+RewriteRule ^paisajismo\-3/?$ /paisajismo [R=301,L]
+RewriteRule ^mobiliario\-3/?$ /mobiliario [R=301,L]
+RewriteRule ^mobiliario\-1/?$ /mobiliario [R=301,L]
+
+# proyecto.html?p=<slug> → /<slug>
+RewriteCond %{QUERY_STRING} (?:^|&)p=([a-z0-9-]+)
+RewriteRule ^proyecto(?:\.html)?$ /%1? [R=301,L]
+# .html → sin .html
+RewriteCond %{THE_REQUEST} \s/(proyectos|servicios|nosotros|contacto)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+RewriteRule ^index\.html$ / [R=301,L]
+# Barra final de más
+RewriteRule ^(proyectos|servicios|nosotros|contacto|aguila-real|altezza|arquimedes|elevia|meseta|mimbres|mobiliario|naranjos|paisajismo|palma-de-rio|paseo|paseo-130|paseos-del-pedregal|rocio|sinsentido|vila-sol|villaacapulco|xcaret)/$ /$1 [R=301,L]
+# Páginas y proyectos sin .html
+RewriteRule ^(proyectos|servicios|nosotros|contacto)$ $1.html [L]
+RewriteRule ^(aguila-real|altezza|arquimedes|elevia|meseta|mimbres|mobiliario|naranjos|paisajismo|palma-de-rio|paseo|paseo-130|paseos-del-pedregal|rocio|sinsentido|vila-sol|villaacapulco|xcaret)$ proyecto.html [L]
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/markdown text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  # Los .js no llevan ?v=: caché corta para que cada deploy se vea (ver reference_cache_busting_htaccess).
+  ExpiresByType application/javascript "access plus 1 hour"
+  ExpiresByType text/javascript "access plus 1 hour"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+</IfModule>

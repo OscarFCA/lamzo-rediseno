@@ -8,7 +8,6 @@
 <body>
 <x-dc>
 <helmet>
-<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -46,7 +45,7 @@ summary::-webkit-details-marker{display:none;}
 <main>
 
 <section id="inicio" data-screen-label="01 Inicio" style="position:relative;height:calc(100vh - 97px);min-height:560px;max-height:980px;background:#111111;overflow:hidden;">
-  <div style="position:absolute;inset:0;clip-path:{{ umbralClip }};background:#111111 url(https://images.squarespace-cdn.com/content/v1/5738180f8259b53089b82873/1481148217009-5WBL8NRBMHYB5S3X5K5R/GRAL+ESTANCIA+01_0026.jpg?format=2500w) center/cover no-repeat;transition:clip-path 1.4s cubic-bezier(0.22,1,0.36,1);">
+  <div style="position:absolute;inset:0;clip-path:{{ umbralClip }};background:#111111 url(img/hero/1481148217009-5WBL8NRBMHYB5S3X5K5R.webp) center/cover no-repeat;transition:clip-path 1.4s cubic-bezier(0.22,1,0.36,1);">
     <sc-for list="{{ slides }}" as="s" hint-placeholder-count="0">
       <div role="img" aria-label="{{ s.alt }}" style="position:absolute;inset:0;width:100%;height:100%;opacity:{{ s.op }};transform:scale({{ s.scale }});transition:opacity 1.6s ease, transform 8s linear;display:block;background:url({{ s.img }}) center/cover no-repeat;"></div>
     </sc-for>
@@ -91,12 +90,12 @@ summary::-webkit-details-marker{display:none;}
   <div style="max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:56px;">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:1px solid #E2DEDA;padding-bottom:24px;">
       <h2 id="t-sel" style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(28px,3vw,40px);letter-spacing:0.14em;text-transform:uppercase;line-height:1.1;">Proyectos <span style="font-style:italic;text-transform:none;letter-spacing:0.02em;">seleccionados</span></h2>
-      <a href="proyectos.html" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #111111;padding-bottom:4px;">Ver los 18 proyectos</a>
+      <a href="proyectos" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #111111;padding-bottom:4px;">Ver los 18 proyectos</a>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:24px;">
-      <a href="proyecto.html?p=villaacapulco" style="flex:1.6 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px;text-decoration:none;">
+      <a href="proyecto?p=villaacapulco" style="flex:1.6 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px;text-decoration:none;">
         <div style="aspect-ratio:4/3;overflow:hidden;background:#EDEBE9;">
-          <img src="https://images.squarespace-cdn.com/content/v1/5738180f8259b53089b82873/1481148227003-18UI4ITIU53VWJJS1QUV/GRAL+ESTANCIA+02_0045.jpg?format=1500w" alt="Villa Acapulco, sala con vista al mar" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(0.22,1,0.36,1);" style-hover="transform:scale(1.04);">
+          <img src="img/hero/1481148227003-18UI4ITIU53VWJJS1QUV.webp" alt="Villa Acapulco, sala con vista al mar" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(0.22,1,0.36,1);" style-hover="transform:scale(1.04);">
         </div>
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;">
           <span style="font-family:'Bodoni Moda',serif;font-size:24px;letter-spacing:0.14em;text-transform:uppercase;">Villa Acapulco</span>
@@ -146,7 +145,7 @@ summary::-webkit-details-marker{display:none;}
         <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-family:'Bodoni Moda',serif;font-size:26px;color:#FFFFFF;letter-spacing:0.04em;">1,445 m²</span><span>Superficie</span></div>
         <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-family:'Bodoni Moda',serif;font-size:26px;color:#FFFFFF;letter-spacing:0.04em;">Tres niveles</span><span>Residencia citadina</span></div>
       </div>
-      <div style="display:flex;"><a href="proyecto.html?p=meseta" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#111111;background:#FFFFFF;padding:16px 36px;transition:background 0.25s ease;" style-hover="background:#E2DEDA;color:#111111;">Recorrer el proyecto</a></div>
+      <div style="display:flex;"><a href="proyecto?p=meseta" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#111111;background:#FFFFFF;padding:16px 36px;transition:background 0.25s ease;" style-hover="background:#E2DEDA;color:#111111;">Recorrer el proyecto</a></div>
     </div>
   </div>
 </section>
@@ -191,7 +190,7 @@ summary::-webkit-details-marker{display:none;}
     <div style="display:flex;align-items:center;gap:12px;">
       <button type="button" onClick="{{ tiraAnt }}" aria-label="Videos anteriores" data-r="tira-flecha" style="width:48px;height:48px;border:1px solid #E2DEDA;background:#FFFFFF;color:#111111;cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;">‹</button>
       <button type="button" onClick="{{ tiraSig }}" aria-label="Más videos" data-r="tira-flecha" style="width:48px;height:48px;border:1px solid #E2DEDA;background:#FFFFFF;color:#111111;cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;">›</button>
-      <a href="nosotros.html#videos" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#111111;display:flex;align-items:center;gap:14px;margin-left:16px;"><span style="display:block;width:32px;height:1px;background:#111111;"></span>Ver todos</a>
+      <a href="nosotros#videos" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#111111;display:flex;align-items:center;gap:14px;margin-left:16px;"><span style="display:block;width:32px;height:1px;background:#111111;"></span>Ver todos</a>
     </div>
   </div>
   <ul data-r="tira-videos" style="list-style:none;margin:48px 0 0;padding:0 clamp(20px,4vw,64px) 12px;display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 clamp(20px,4vw,64px);scrollbar-width:thin;">
@@ -251,7 +250,7 @@ summary::-webkit-details-marker{display:none;}
 </section>
 
 <section id="contacto" aria-labelledby="t-contacto" data-screen-label="09 Contacto" style="position:relative;min-height:620px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#111111;">
-  <img src="https://images.squarespace-cdn.com/content/v1/5738180f8259b53089b82873/1481148240715-WLTSZOCF4LCX6Y2X2HSV/GRAL+REC+PRINC+01_0102.jpg?format=2500w" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+  <img src="img/hero/1481148240715-WLTSZOCF4LCX6Y2X2HSV.webp" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
   <div style="position:absolute;inset:0;background:rgba(0,0,0,0.55);"></div>
   <div style="position:absolute;inset:24px;border:1px solid rgba(255,255,255,0.24);pointer-events:none;"></div>
   <div style="position:relative;max-width:720px;padding:96px 28px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center;color:#FFFFFF;">
@@ -259,7 +258,7 @@ summary::-webkit-details-marker{display:none;}
     <h2 id="t-contacto" style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,4.4vw,60px);line-height:1.1;letter-spacing:0.1em;text-transform:uppercase;">Su espacio, <span style="font-style:italic;text-transform:none;letter-spacing:0.02em;">a la medida</span></h2>
     <p style="margin:0;font-weight:300;max-width:520px;text-wrap:pretty;">{{ contactIntro }}</p>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;">
-      <a href="contacto.html" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#111111;background:#FFFFFF;padding:16px 36px;" style-hover="background:#E2DEDA;color:#111111;">Agendar asesoría</a>
+      <a href="contacto" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#111111;background:#FFFFFF;padding:16px 36px;" style-hover="background:#E2DEDA;color:#111111;">Agendar asesoría</a>
       <a href="https://wa.me/525549469655" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#FFFFFF;border:1px solid rgba(255,255,255,0.6);padding:15px 36px;" style-hover="background:rgba(255,255,255,0.1);color:#FFFFFF;">WhatsApp</a>
     </div>
   </div>
@@ -311,19 +310,19 @@ class Component extends DCLogic {
     const tu = (this.props.voz ?? 'usted') === 'tú';
     const reveal = this.props.umbral ?? true;
     const open = !reveal || this.state.open;
-    const sq = 'https://images.squarespace-cdn.com/content/v1/5738180f8259b53089b82873/';
-    const proj = (slug, name, meta) => ({ name, meta, img: 'img/' + slug + '/portada-800.webp', alt: name + ' — ' + meta + ', proyecto de Lamzo Design Studio', href: 'proyecto.html?p=' + slug });
-    const va = 'proyecto.html?p=villaacapulco';
+    const sq = 'img/hero/';
+    const proj = (slug, name, meta) => ({ name, meta, img: 'img/' + slug + '/portada-800.webp', alt: name + ' — ' + meta + ', proyecto de Lamzo Design Studio', href: 'proyecto?p=' + slug });
+    const va = 'proyecto?p=villaacapulco';
     const S = [
-      [sq + '1481148217009-5WBL8NRBMHYB5S3X5K5R/GRAL+ESTANCIA+01_0026.jpg', 'Villa Acapulco', va, 'Estancia de Villa Acapulco'],
-      [sq + '1541189266403-155DX7P2D662MHV1H3IC/05.jpg', 'Interiorismo', 'servicios.html', 'Interior residencial de Lamzo Design Studio'],
-      [sq + '1481148229474-TN6QL68TZJQFRCAAU1C2/GRAL+ESTANCIA+03_0055.jpg', 'Villa Acapulco', va, 'Sala de Villa Acapulco'],
-      [sq + '1480973350046-TO699L8NK9KPYK05T8II/FACHADA+02.jpg', 'Paisajismo', 'proyecto.html?p=paisajismo', 'Fachada con paisajismo de Lamzo'],
-      [sq + '1481148239001-Q0JR9TXWP78JIP5QOJYG/GRAL+FAM+ROOM+01_0085.jpg', 'Villa Acapulco', va, 'Family room de Villa Acapulco'],
-      [sq + '1481148240715-WLTSZOCF4LCX6Y2X2HSV/GRAL+REC+PRINC+01_0102.jpg', 'Villa Acapulco', va, 'Recámara principal de Villa Acapulco']
+      [sq + '1481148217009-5WBL8NRBMHYB5S3X5K5R.webp', 'Villa Acapulco', va, 'Estancia de Villa Acapulco'],
+      [sq + '1541189266403-155DX7P2D662MHV1H3IC.webp', 'Interiorismo', 'servicios', 'Interior residencial de Lamzo Design Studio'],
+      [sq + '1481148229474-TN6QL68TZJQFRCAAU1C2.webp', 'Villa Acapulco', va, 'Sala de Villa Acapulco'],
+      [sq + '1480973350046-TO699L8NK9KPYK05T8II.webp', 'Paisajismo', 'proyecto?p=paisajismo', 'Fachada con paisajismo de Lamzo'],
+      [sq + '1481148239001-Q0JR9TXWP78JIP5QOJYG.webp', 'Villa Acapulco', va, 'Family room de Villa Acapulco'],
+      [sq + '1481148240715-WLTSZOCF4LCX6Y2X2HSV.webp', 'Villa Acapulco', va, 'Recámara principal de Villa Acapulco']
     ];
     const cur = this.state.i;
-    const slides = S.map(([img, name, href, alt], k) => ({ img: img + '?format=2500w', name, href, alt, op: k === cur ? 1 : 0, scale: k === cur ? '1.06' : '1', sel: k === cur ? 'true' : 'false', bar: k === cur ? '#FFFFFF' : 'rgba(255,255,255,0.4)', label: 'Foto ' + (k + 1) + ' · ' + name, go: () => { clearInterval(this.t); this.setState({ i: k }); } }));
+    const slides = S.map(([img, name, href, alt], k) => ({ img: img, name, href, alt, op: k === cur ? 1 : 0, scale: k === cur ? '1.06' : '1', sel: k === cur ? 'true' : 'false', bar: k === cur ? '#FFFFFF' : 'rgba(255,255,255,0.4)', label: 'Foto ' + (k + 1) + ' · ' + name, go: () => { clearInterval(this.t); this.setState({ i: k }); } }));
     return {
       ...this.videoVals(),
       slides, slide: slides[cur],
@@ -331,9 +330,9 @@ class Component extends DCLogic {
       sideProjects: [proj('elevia', 'Elevia', 'Departamento · Interlomas'), proj('mimbres', 'Mimbres', 'Residencia en bosque de encinos')],
       rowProjects: [proj('naranjos', 'Naranjos', 'Residencia · 992 m² en cuatro niveles'), proj('aguila-real', 'Águila Real', 'Residencia en bosque de encinos'), proj('sinsentido', 'SinSentido', 'Restaurante · 400 m²')],
       services: [
-        { name: 'Interiorismo', img: sq + '1541189266403-155DX7P2D662MHV1H3IC/05.jpg?format=1000w', alt: 'Proyecto de interiorismo de Lamzo Design Studio', text: 'Trabajamos para crear espacios que se acomoden con tu personalidad, gusto y tus necesidades.', cta: 'Conocer más', href: 'servicios.html' },
-        { name: 'Paisajismo', img: sq + '1480973350046-TO699L8NK9KPYK05T8II/FACHADA+02.jpg?format=1000w', alt: 'Fachada con paisajismo diseñado por Lamzo', text: 'Diseñamos paisajes donde se combinan elementos estéticos y funcionales, utilizando las mejores especies de cada región y aprovechando al máximo el área disponible.', cta: 'Ver jardines', href: 'proyecto.html?p=paisajismo' },
-        { name: 'Línea Lamzo', img: sq + '1632270124470-KKCK2IBWBT9KBNTNNXA6/WhatsApp+Image+2021-09-21+at+5.53.08+PM.jpeg?format=1000w', alt: 'Pieza de mobiliario de la Línea Lamzo', text: 'Línea de mobiliario con diseño contemporáneo y exclusivo, con variedad de colores, materiales y texturas.', cta: 'Ver mobiliario', href: 'proyecto.html?p=mobiliario' }
+        { name: 'Interiorismo', img: sq + '1541189266403-155DX7P2D662MHV1H3IC.webp', alt: 'Proyecto de interiorismo de Lamzo Design Studio', text: 'Trabajamos para crear espacios que se acomoden con tu personalidad, gusto y tus necesidades.', cta: 'Conocer más', href: 'servicios' },
+        { name: 'Paisajismo', img: sq + '1480973350046-TO699L8NK9KPYK05T8II.webp', alt: 'Fachada con paisajismo diseñado por Lamzo', text: 'Diseñamos paisajes donde se combinan elementos estéticos y funcionales, utilizando las mejores especies de cada región y aprovechando al máximo el área disponible.', cta: 'Ver jardines', href: 'proyecto?p=paisajismo' },
+        { name: 'Línea Lamzo', img: sq + '1632270124470-KKCK2IBWBT9KBNTNNXA6.webp', alt: 'Pieza de mobiliario de la Línea Lamzo', text: 'Línea de mobiliario con diseño contemporáneo y exclusivo, con variedad de colores, materiales y texturas.', cta: 'Ver mobiliario', href: 'proyecto?p=mobiliario' }
       ],
       press: [
         { outlet: 'Obras · Expansión', title: 'Meseta, Obra del Año 2018 en Interiorismo Residencial', url: 'https://obras.expansion.mx/interiorismo/2018/10/09/meseta-el-hogar-perfecto-y-obra-del-ano-en-interiorismo-residencial' },

@@ -8,7 +8,6 @@
 <body>
 <x-dc>
 <helmet>
-<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -36,7 +35,7 @@ a:hover{color:#6E665E;}
       <div style="position:absolute;inset:24px;border:1px solid rgba(255,255,255,0.28);pointer-events:none;"></div>
       <div style="position:absolute;left:0;right:0;bottom:0;padding:0 clamp(40px,6vw,96px) clamp(48px,7vh,88px);display:flex;flex-direction:column;gap:16px;color:#FFFFFF;pointer-events:none;">
         <nav aria-label="Ruta" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto;">
-          <a href="proyectos.html" style="color:#FFFFFF;text-decoration:none;">Proyectos</a><span>·</span><span>{{ p.cat }}</span>
+          <a href="proyectos" style="color:#FFFFFF;text-decoration:none;">Proyectos</a><span>·</span><span>{{ p.cat }}</span>
         </nav>
         <h1 style="margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(44px,7vw,104px);letter-spacing:0.1em;text-transform:uppercase;line-height:1;">{{ p.name }}</h1>
         <sc-if value="{{ hasTipo }}" hint-placeholder-val="{{ true }}">
@@ -116,7 +115,7 @@ a:hover{color:#6E665E;}
     <div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:28px;">
       <p style="margin:0;font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:#D9D3CC;">Asesoría personalizada</p>
       <p style="margin:0;font-family:'Bodoni Moda',serif;font-size:clamp(24px,3vw,36px);line-height:1.35;">Puede ponerse en contacto con nosotros para una asesoría personalizada o <span style="font-style:italic;">solicitar una cotización.</span></p>
-      <a href="contacto.html" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#111111;background:#FFFFFF;padding:16px 36px;" style-hover="background:#E2DEDA;color:#111111;">Contacto</a>
+      <a href="contacto" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#111111;background:#FFFFFF;padding:16px 36px;" style-hover="background:#E2DEDA;color:#111111;">Contacto</a>
     </div>
   </section>
 </main>
@@ -139,10 +138,14 @@ class Component extends DCLogic {
   componentDidUpdate() { this.syncMeta(); document.body.style.overflow = this.state.zoom >= 0 ? 'hidden' : ''; }
   slug() {
     try { const q = new URLSearchParams(window.location.search).get('p'); if (q) return q; } catch (e) {}
+    try { const r = window.location.pathname.match(/\/([a-z0-9-]+)\/?$/); if (r && r[1] !== 'proyecto') return r[1]; } catch (e) {}
     return this.props.proyecto ?? 'meseta';
   }
   syncMeta() {
     const p = this.cur; if (!p || !p.name) return;
+    let c = document.querySelector('link[rel=canonical]');
+    if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
+    c.href = 'https://www.lamzo.mx/' + p.slug;
     document.title = p.name + ' — ' + (p.tipo || p.cat) + ' · Lamzo Design Studio';
     let s = document.getElementById('ld-proyecto');
     if (!s) { s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'ld-proyecto'; document.head.appendChild(s); }
@@ -153,7 +156,7 @@ class Component extends DCLogic {
     const i = Math.max(0, d.findIndex(x => x.slug === sl));
     const p = d[i] || { name: '', cat: '', slug: sl, paras: [], fotos: 6 };
     this.cur = p;
-    const link = x => x ? { name: x.name, href: 'proyecto.html?p=' + x.slug } : { name: '', href: '#' };
+    const link = x => x ? { name: x.name, href: 'proyecto?p=' + x.slug } : { name: '', href: '#' };
     const pattern = [['3/2', 'span 2'], ['4/5', 'auto'], ['4/5', 'auto'], ['4/5', 'auto'], ['3/2', 'span 2']];
     const wide = typeof window !== 'undefined' && window.innerWidth > 860;
     return {
