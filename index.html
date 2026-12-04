@@ -93,7 +93,7 @@ summary::-webkit-details-marker{display:none;}
       <a href="proyectos" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #111111;padding-bottom:4px;">Ver los 18 proyectos</a>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:24px;">
-      <a href="proyecto?p=villaacapulco" style="flex:1.6 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px;text-decoration:none;">
+      <a href="villaacapulco" style="flex:1.6 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px;text-decoration:none;">
         <div style="aspect-ratio:4/3;overflow:hidden;background:#EDEBE9;">
           <img src="img/hero/1481148227003-18UI4ITIU53VWJJS1QUV.webp" alt="Villa Acapulco, sala con vista al mar" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(0.22,1,0.36,1);" style-hover="transform:scale(1.04);">
         </div>
@@ -145,7 +145,7 @@ summary::-webkit-details-marker{display:none;}
         <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-family:'Bodoni Moda',serif;font-size:26px;color:#FFFFFF;letter-spacing:0.04em;">1,445 m²</span><span>Superficie</span></div>
         <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-family:'Bodoni Moda',serif;font-size:26px;color:#FFFFFF;letter-spacing:0.04em;">Tres niveles</span><span>Residencia citadina</span></div>
       </div>
-      <div style="display:flex;"><a href="proyecto?p=meseta" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#111111;background:#FFFFFF;padding:16px 36px;transition:background 0.25s ease;" style-hover="background:#E2DEDA;color:#111111;">Recorrer el proyecto</a></div>
+      <div style="display:flex;"><a href="meseta" style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;text-decoration:none;color:#111111;background:#FFFFFF;padding:16px 36px;transition:background 0.25s ease;" style-hover="background:#E2DEDA;color:#111111;">Recorrer el proyecto</a></div>
     </div>
   </div>
 </section>
@@ -311,13 +311,13 @@ class Component extends DCLogic {
     const reveal = this.props.umbral ?? true;
     const open = !reveal || this.state.open;
     const sq = 'img/hero/';
-    const proj = (slug, name, meta) => ({ name, meta, img: 'img/' + slug + '/portada-800.webp', alt: name + ' — ' + meta + ', proyecto de Lamzo Design Studio', href: 'proyecto?p=' + slug });
-    const va = 'proyecto?p=villaacapulco';
+    const proj = (slug, name, meta) => ({ name, meta, img: 'img/' + slug + '/portada-800.webp', alt: name + ' — ' + meta + ', proyecto de Lamzo Design Studio', href: '' + slug });
+    const va = 'villaacapulco';
     const S = [
       [sq + '1481148217009-5WBL8NRBMHYB5S3X5K5R.webp', 'Villa Acapulco', va, 'Estancia de Villa Acapulco'],
       [sq + '1541189266403-155DX7P2D662MHV1H3IC.webp', 'Interiorismo', 'servicios', 'Interior residencial de Lamzo Design Studio'],
       [sq + '1481148229474-TN6QL68TZJQFRCAAU1C2.webp', 'Villa Acapulco', va, 'Sala de Villa Acapulco'],
-      [sq + '1480973350046-TO699L8NK9KPYK05T8II.webp', 'Paisajismo', 'proyecto?p=paisajismo', 'Fachada con paisajismo de Lamzo'],
+      [sq + '1480973350046-TO699L8NK9KPYK05T8II.webp', 'Paisajismo', 'paisajismo', 'Fachada con paisajismo de Lamzo'],
       [sq + '1481148239001-Q0JR9TXWP78JIP5QOJYG.webp', 'Villa Acapulco', va, 'Family room de Villa Acapulco'],
       [sq + '1481148240715-WLTSZOCF4LCX6Y2X2HSV.webp', 'Villa Acapulco', va, 'Recámara principal de Villa Acapulco']
     ];
@@ -331,8 +331,8 @@ class Component extends DCLogic {
       rowProjects: [proj('naranjos', 'Naranjos', 'Residencia · 992 m² en cuatro niveles'), proj('aguila-real', 'Águila Real', 'Residencia en bosque de encinos'), proj('sinsentido', 'SinSentido', 'Restaurante · 400 m²')],
       services: [
         { name: 'Interiorismo', img: sq + '1541189266403-155DX7P2D662MHV1H3IC.webp', alt: 'Proyecto de interiorismo de Lamzo Design Studio', text: 'Trabajamos para crear espacios que se acomoden con tu personalidad, gusto y tus necesidades.', cta: 'Conocer más', href: 'servicios' },
-        { name: 'Paisajismo', img: sq + '1480973350046-TO699L8NK9KPYK05T8II.webp', alt: 'Fachada con paisajismo diseñado por Lamzo', text: 'Diseñamos paisajes donde se combinan elementos estéticos y funcionales, utilizando las mejores especies de cada región y aprovechando al máximo el área disponible.', cta: 'Ver jardines', href: 'proyecto?p=paisajismo' },
-        { name: 'Línea Lamzo', img: sq + '1632270124470-KKCK2IBWBT9KBNTNNXA6.webp', alt: 'Pieza de mobiliario de la Línea Lamzo', text: 'Línea de mobiliario con diseño contemporáneo y exclusivo, con variedad de colores, materiales y texturas.', cta: 'Ver mobiliario', href: 'proyecto?p=mobiliario' }
+        { name: 'Paisajismo', img: sq + '1480973350046-TO699L8NK9KPYK05T8II.webp', alt: 'Fachada con paisajismo diseñado por Lamzo', text: 'Diseñamos paisajes donde se combinan elementos estéticos y funcionales, utilizando las mejores especies de cada región y aprovechando al máximo el área disponible.', cta: 'Ver jardines', href: 'paisajismo' },
+        { name: 'Línea Lamzo', img: sq + '1632270124470-KKCK2IBWBT9KBNTNNXA6.webp', alt: 'Pieza de mobiliario de la Línea Lamzo', text: 'Línea de mobiliario con diseño contemporáneo y exclusivo, con variedad de colores, materiales y texturas.', cta: 'Ver mobiliario', href: 'mobiliario' }
       ],
       press: [
         { outlet: 'Obras · Expansión', title: 'Meseta, Obra del Año 2018 en Interiorismo Residencial', url: 'https://obras.expansion.mx/interiorismo/2018/10/09/meseta-el-hogar-perfecto-y-obra-del-ano-en-interiorismo-residencial' },

@@ -156,7 +156,7 @@ class Component extends DCLogic {
     const i = Math.max(0, d.findIndex(x => x.slug === sl));
     const p = d[i] || { name: '', cat: '', slug: sl, paras: [], fotos: 6 };
     this.cur = p;
-    const link = x => x ? { name: x.name, href: 'proyecto?p=' + x.slug } : { name: '', href: '#' };
+    const link = x => x ? { name: x.name, href: '' + x.slug } : { name: '', href: '#' };
     const pattern = [['3/2', 'span 2'], ['4/5', 'auto'], ['4/5', 'auto'], ['4/5', 'auto'], ['3/2', 'span 2']];
     const wide = typeof window !== 'undefined' && window.innerWidth > 860;
     return {

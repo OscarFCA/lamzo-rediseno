@@ -87,7 +87,7 @@ class Component extends DCLogic {
         name: p.name, cat: p.cat, slotId: 'cover-' + p.slug, cover: p.thumb || p.cover || undefined, alt: p.name + ' — ' + (p.tipo || p.cat) + ', Lamzo Design Studio',
         ph: 'Portada · ' + p.name,
         meta: [p.tipo, p.ubicacion, p.superficie].filter(Boolean).join(' · ') || 'Interiorismo',
-        href: 'proyecto?p=' + p.slug
+        href: '' + p.slug
       }))
     };
   }
