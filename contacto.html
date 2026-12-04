@@ -56,8 +56,8 @@ input,textarea,select{font:inherit;}
     <p style="margin:0;font-family:'Bodoni Moda',serif;font-size:clamp(22px,2.4vw,30px);line-height:1.4;max-width:520px;text-wrap:pretty;">Puede ponerse en contacto con nosotros a través del siguiente formulario, que con gusto ponemos a su disposición para una asesoría personalizada o <span style="font-style:italic;">solicitar una cotización.</span></p>
     <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
       <div style="border-top:1px solid #E2DEDA;padding-top:32px;display:flex;flex-direction:column;gap:12px;max-width:520px;">
-        <p style="margin:0;font-family:'Bodoni Moda',serif;font-size:24px;letter-spacing:0.1em;text-transform:uppercase;">Mensaje recibido</p>
-        <p style="margin:0;color:#555555;">Gracias. Le escribiremos al correo que nos dejó.</p>
+        <p style="margin:0;font-family:'Bodoni Moda',serif;font-size:24px;letter-spacing:0.1em;text-transform:uppercase;">Mensaje listo</p>
+        <p style="margin:0;color:#555555;">Gracias. Abrimos WhatsApp con su mensaje listo para enviar. Si no se abrió, escríbanos al <a href="https://wa.me/525549469655" style="color:#111111;">(55) 4946 9655</a> o a <a href="mailto:ventas@lamzo.mx" style="color:#111111;">ventas@lamzo.mx</a>.</p>
       </div>
     </sc-if>
     <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
@@ -84,7 +84,7 @@ input,textarea,select{font:inherit;}
         <label style="display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:#555555;">Mensaje
           <textarea name="mensaje" rows="4" style="border:1px solid #E2DEDA;border-radius:0;padding:14px 16px;font-size:16px;letter-spacing:0.01em;text-transform:none;color:#111111;background:#FFFFFF;outline:none;resize:vertical;" style-focus="border-color:#867D74;"></textarea>
         </label>
-        <div style="display:flex;"><button type="submit" style="font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:0.28em;text-transform:uppercase;padding:18px 40px;border:none;border-radius:0;background:#111111;color:#FFFFFF;cursor:pointer;transition:background 0.25s ease;" style-hover="background:#867D74;">Enviar</button></div>
+        <div style="display:flex;"><button type="submit" style="font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:0.28em;text-transform:uppercase;padding:18px 40px;border:none;border-radius:0;background:#111111;color:#FFFFFF;cursor:pointer;transition:background 0.25s ease;" style-hover="background:#867D74;">Enviar por WhatsApp</button></div>
       </form>
     </sc-if>
   </section>
@@ -100,7 +100,13 @@ class Component extends DCLogic {
     return {
       sent: this.state.sent, notSent: !this.state.sent,
       tipos: T.map(k => { const on = k === this.state.tipo; return { label: k, on: on ? 'true' : 'false', border: on ? '#111111' : '#E2DEDA', bg: on ? '#111111' : '#FFFFFF', color: on ? '#FFFFFF' : '#111111', pick: () => this.setState({ tipo: k }) }; }),
-      submit: e => { e.preventDefault(); this.setState({ sent: true }); }
+      submit: e => { e.preventDefault(); const f = new FormData(e.target);
+        const txt = ['Hola, les escribo desde lamzo.mx.', 'Nombre: ' + f.get('nombre'), 'Correo: ' + f.get('correo'),
+          f.get('telefono') ? 'Teléfono: ' + f.get('telefono') : '', 'Proyecto: ' + this.state.tipo, f.get('mensaje') ? '\n' + f.get('mensaje') : '']
+          .filter(Boolean).join('\n');
+        const url = 'https://wa.me/525549469655?text=' + encodeURIComponent(txt);
+        const w = window.open(url, '_blank'); if (w) w.opener = null; else window.location.href = url;
+        this.setState({ sent: true }); }
     };
   }
 }
